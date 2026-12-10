@@ -1,0 +1,5 @@
+# Versión de demostración de AI UM Advisor (datos ficticios).
+streamlit>=1.67,<2
+altair>=5
+pandas>=2.2
+numpy

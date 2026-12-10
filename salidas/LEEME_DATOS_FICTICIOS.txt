@@ -1,0 +1,1 @@
+Estos archivos son datos ficticios generados con generar_datos_demo.py. No corresponden a ninguna persona real.

@@ -1,0 +1,76 @@
+{
+  "parametros": {
+    "creditos_ref": 36.0,
+    "umbral_atraso": 0.75,
+    "sem_max_atraso": 8,
+    "sem_max_modelo": 6,
+    "sem_limite_cierre": 10,
+    "meta_hoja_cierre": 272.0,
+    "ritmo_muy_exigente": 45.0,
+    "banda_media": 0.05,
+    "banda_alta": 0.15,
+    "capacidad_semanal": 5,
+    "periodo_datos": "2026-S1",
+    "periodo_en_curso": "2026-S2",
+    "tasa_reprobacion_global": 0.06204235107856719,
+    "n_materias_criticas": 15,
+    "fecha_ultima_entrevista": "2026-09-30",
+    "base_datos": "FCEE Datos para estudiantes_v2.xlsx",
+    "demo": true
+  },
+  "descripcion_modelo": {
+    "tipo": "regresión logística",
+    "n_variables": 4,
+    "variables_texto": [
+      "Avance (ganados / esperados)",
+      "Créditos cursados en t",
+      "% aprobado en t",
+      "Materias reprobadas"
+    ],
+    "validacion": "atraso definido como menos del 75 % de 36 créditos por semestre, medido un año después y hasta el semestre 8; en la validación temporal 2022-2025 detectó el 83 % de los nuevos atrasos revisando el 20 % de las situaciones de los cuatro años juntas, frente al 86 % de ordenar por menor avance",
+    "validacion_por_semestre": "Con la cuota del 20 % aplicada por separado en cada semestre, la logística encuentra 60 de 70 nuevos atrasos y la regla de menor avance 60, con 271 alertas en los cuatro años."
+  },
+  "modelo": {
+    "variables": [
+      "avance",
+      "cred_intentados",
+      "tasa_aprob_sem",
+      "n_reprobadas_acum"
+    ],
+    "imputacion": [
+      0.96875,
+      36.0,
+      1.0,
+      0.0
+    ],
+    "media": [
+      0.9661697708906736,
+      35.855446216491345,
+      0.9730417602527532,
+      0.45503902273498475
+    ],
+    "escala": [
+      0.09145691317315462,
+      5.368438224905531,
+      0.08224199509862203,
+      0.9354447580276852
+    ],
+    "coeficientes": [
+      -1.6923659892049558,
+      -0.10383023138113186,
+      -0.063366342175076,
+      0.18166975376907823
+    ],
+    "intercepto": -4.673926298504661,
+    "entrenamiento": {
+      "situaciones": 2947,
+      "positivos": 113
+    }
+  },
+  "metricas_validacion": {
+    "ROC-AUC": 0.9085928684269916,
+    "PR-AUC": 0.38870983687480415,
+    "Recall en el 20 % priorizado": 0.8285714285714286,
+    "Precisión en el 20 % priorizado": 0.21641791044776118
+  }
+}

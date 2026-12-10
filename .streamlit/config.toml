@@ -1,0 +1,43 @@
+# Configuración de la plataforma del asesor. Streamlit la lee cuando se ejecuta desde la carpeta plataforma/
+# (streamlit run app/app.py). Los colores siguen la paleta de los gráficos del notebook.
+
+[client]
+# Versión pública de demostración: solo datos ficticios.
+toolbarMode = "minimal"
+
+[browser]
+# No enviar estadísticas de uso a Streamlit.
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1f63b8"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f6f8"
+textColor = "#1d2129"
+linkColor = "#1f63b8"
+borderColor = "#dfe2e7"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+metricValueFontWeight = 600
+
+blueColor = "#2a78d6"
+redColor = "#d64545"
+orangeColor = "#eb6834"
+yellowColor = "#eda100"
+greenColor = "#1baf7a"
+violetColor = "#7b61c9"
+grayColor = "#6b6a66"
+
+chartCategoricalColors = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#7b61c9", "#52514e"]
+dataframeHeaderBackgroundColor = "#f0f2f5"
+dataframeBorderColor = "#dfe2e7"
+
+[theme.sidebar]
+backgroundColor = "#f5f6f8"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1d2129"
+borderColor = "#dfe2e7"
