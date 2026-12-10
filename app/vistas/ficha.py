@@ -2,7 +2,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from datos import (ESTILO_ALERTA, cargar_entrevistas, cargar_estudiantes, cargar_materias, cargar_modelo, cargar_panel,
+from datos import (ESTILO_ALERTA, colores_grafico, cargar_entrevistas, cargar_estudiantes, cargar_materias, cargar_modelo, cargar_panel,
                    fecha_referencia, hay_detalle)
 from seguimiento import ACCIONES, ICONO_ACCION, RUTA as RUTA_SEGUIMIENTO, borrar_ultimo, cargar_seguimiento, registrar
 from textos import campos_entrevista, fecha_larga, hace_cuanto, num, pct, plural, por_que, resumen_pendientes
@@ -84,19 +84,20 @@ with tab_resumen:
         st.subheader("Trayectoria por semestre", icon=":material/timeline:")
         h = h.assign(avance_pct=h.avance * 100)
         orden_x = list(h.periodo)          # orden cronológico explícito: las capas del gráfico no lo conservan solas
-        barras = alt.Chart(h).mark_bar(color="#2a78d6", opacity=.85).encode(
+        c = colores_grafico()
+        barras = alt.Chart(h).mark_bar(color=c["azul"], opacity=.85).encode(
             x=alt.X("periodo:N", title=None, sort=orden_x), y=alt.Y("cred_ganados:Q", title="Créditos ganados"),
             tooltip=[alt.Tooltip("periodo", title="Semestre"), alt.Tooltip("cred_intentados", title="Cursados"),
                      alt.Tooltip("cred_ganados", title="Ganados"), alt.Tooltip("n_reprobadas", title="Reprobadas"),
                      alt.Tooltip("entrevistas", title="Entrevistas")])
-        ref = alt.Chart(pd.DataFrame({"y": [params["creditos_ref"]]})).mark_rule(color="#eb6834", strokeDash=[4, 4]).encode(y="y:Q")
-        marcas = alt.Chart(h[h.entrevistas.gt(0)]).mark_point(shape="triangle-down", color="#52514e", size=70, filled=True).encode(
+        ref = alt.Chart(pd.DataFrame({"y": [params["creditos_ref"]]})).mark_rule(color=c["naranja"], strokeDash=[4, 4]).encode(y="y:Q")
+        marcas = alt.Chart(h[h.entrevistas.gt(0)]).mark_point(shape="triangle-down", color=c["gris"], size=70, filled=True).encode(
             x=alt.X("periodo:N", sort=orden_x), y=alt.value(6),
             tooltip=[alt.Tooltip("periodo", title="Semestre"), alt.Tooltip("entrevistas", title="Entrevistas")])
-        linea = alt.Chart(h).mark_line(color="#52514e", point=True).encode(
+        linea = alt.Chart(h).mark_line(color=c["gris"], point=True).encode(
             x=alt.X("periodo:N", title=None, sort=orden_x), y=alt.Y("avance_pct:Q", title="Avance vs. esperado (%)", scale=alt.Scale(domain=[0, 130])),
             tooltip=[alt.Tooltip("periodo", title="Semestre"), alt.Tooltip("avance_pct", title="Avance (%)", format=".0f")])
-        umbral = alt.Chart(pd.DataFrame({"y": [params["umbral_atraso"] * 100]})).mark_rule(color="#c0392b", strokeDash=[2, 3]).encode(y="y:Q")
+        umbral = alt.Chart(pd.DataFrame({"y": [params["umbral_atraso"] * 100]})).mark_rule(color=c["rojo"], strokeDash=[2, 3]).encode(y="y:Q")
         g1, g2 = st.columns(2)
         with g1.container(border=True):
             st.altair_chart((barras + ref + marcas).properties(height=260, title="Créditos ganados por semestre"),

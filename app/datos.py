@@ -36,6 +36,13 @@ ESTILO_ALERTA = {
 }
 
 
+def colores_grafico() -> dict:
+    """Colores de los gráficos de Altair según el modo (claro u oscuro) que eligió el visitante."""
+    if st.context.theme.type == "dark":
+        return {"azul": "#5b9be6", "naranja": "#f08458", "gris": "#c4c3bd", "rojo": "#ef6b6b"}
+    return {"azul": "#2a78d6", "naranja": "#eb6834", "gris": "#52514e", "rojo": "#c0392b"}
+
+
 
 
 def _verificar_carpeta():

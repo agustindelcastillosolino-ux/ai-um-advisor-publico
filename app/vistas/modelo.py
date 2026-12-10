@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from datos import ESTILO_ALERTA, cargar_estudiantes, cargar_ficha_modelo, cargar_modelo, es_demo
+from datos import ESTILO_ALERTA, colores_grafico, cargar_estudiantes, cargar_ficha_modelo, cargar_modelo, es_demo
 from textos import num, pct
 
 est, modelo = cargar_estudiantes(), cargar_modelo()
@@ -100,10 +100,10 @@ if mod.get("coeficientes"):
         barras_g = base_g.mark_bar(cornerRadius=3).encode(
             x=alt.X("Cambio (%):Q", title="Cambio en la chance estimada de atraso por un desvío más de la variable (%)",
                     scale=alt.Scale(domain=[-100, 40])),
-            color=alt.Color("Sentido:N", scale=alt.Scale(domain=["Baja el riesgo", "Sube el riesgo"], range=["#2a78d6", "#eb6834"]),
+            color=alt.Color("Sentido:N", scale=alt.Scale(domain=["Baja el riesgo", "Sube el riesgo"], range=[colores_grafico()["azul"], colores_grafico()["naranja"]]),
                             legend=alt.Legend(orient="bottom", title=None)),
             tooltip=["Variable", alt.Tooltip("Etiqueta:N", title="Cambio de chance"), "Sentido"])
-        cero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color="#52514e").encode(x="x:Q")
+        cero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=colores_grafico()["gris"]).encode(x="x:Q")
         st.altair_chart(barras_g + cero, width="stretch", height=220,
                         alt="Peso de cada variable del modelo: cuánto cambia la chance estimada de atraso por un desvío")
         st.caption("El avance es, por lejos, la señal más fuerte. Son asociaciones que usa el modelo, no causas. "
