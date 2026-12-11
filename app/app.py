@@ -1,10 +1,10 @@
-"""AI UM Advisor: plataforma del asesor (versión 1). Ejecutar desde la carpeta plataforma/ con:  streamlit run app/app.py"""
+"""UM Advisor: plataforma del asesor (versión 1). Ejecutar desde la carpeta plataforma/ con:  streamlit run app/app.py"""
 import streamlit as st
 
 from datos import cargar_estudiantes, es_demo, fecha_corte
 from textos import AVISO
 
-st.set_page_config(page_title="AI UM Advisor", page_icon=":material/school:", layout="wide")
+st.set_page_config(page_title="UM Advisor", page_icon=":material/school:", layout="wide")
 
 est = cargar_estudiantes()
 
@@ -17,7 +17,7 @@ paginas = st.navigation([
 
 # Selector de asesor, compartido por todas las páginas.
 with st.sidebar:
-    st.subheader("AI UM Advisor", icon=":material/school:")
+    st.subheader("UM Advisor", icon=":material/school:")
     if es_demo():
         st.badge("Versión de demostración", icon=":material/science:", color="orange")
         st.caption("Estudiantes, asesores, materias y entrevistas **ficticios**. El modelo y sus resultados son los del análisis real.")

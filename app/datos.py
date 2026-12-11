@@ -50,7 +50,7 @@ def _verificar_carpeta():
               if not (CARPETA / f).is_file()]
     if faltan:
         st.error(f"No se encontraron {', '.join(faltan)} en `{CARPETA}`. "
-                 "Ejecutá el notebook `AI_UM_Advisor_Analisis_completo.ipynb` (sección 7.2) y copiá la carpeta `salidas/` junto a la carpeta `app/`.")
+                 "Ejecutá el notebook `UM_Advisor_Analisis_completo.ipynb` (sección 7.2) y copiá la carpeta `salidas/` junto a la carpeta `app/`.")
         st.stop()
 
 
